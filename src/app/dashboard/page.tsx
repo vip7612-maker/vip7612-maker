@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 
-interface Record {
+interface VoiceRecordItem {
   id: number;
   transcript: string;
   summary: string;
@@ -12,8 +12,8 @@ interface Record {
 }
 
 export default function Dashboard() {
-  const [records, setRecords] = useState<Record[]>([]);
-  const [selectedRecord, setSelectedRecord] = useState<Record | null>(null);
+  const [records, setRecords] = useState<VoiceRecordItem[]>([]);
+  const [selectedRecord, setSelectedRecord] = useState<VoiceRecordItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [sendingEmailId, setSendingEmailId] = useState<number | null>(null);
   
@@ -300,7 +300,7 @@ export default function Dashboard() {
   );
 }
 
-const styles: Record<string, React.CSSProperties> = {
+const styles: { [key: string]: React.CSSProperties } = {
   container: {
     maxWidth: "1280px",
     margin: "0 auto",
